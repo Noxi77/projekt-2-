@@ -1,50 +1,14 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
+/* Uzupełnienie resetu z css/reset.css o rzeczy, których tam nie ma */
 
 button {
   padding: 0;
-  color: inherit;
   background-color: transparent;
-  border-width: 0;
+  border: 0;
   cursor: pointer;
-}
-
-figure,
-p {
-  margin: 0;
-}
-
-ul,
-ol,
-dd {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
 }
 
 img {
   display: block;
-  max-width: 100%;
 }
 
 a:focus-visible,
