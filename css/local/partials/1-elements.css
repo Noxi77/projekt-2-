@@ -1,0 +1,228 @@
+/* basic, small, standalone styles: buttons, quantity, kcal badge, nutrition tags */
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn--primary {
+  color: var(--color-primary-contrast);
+  background-color: var(--color-primary);
+  box-shadow: 0 6px 16px -8px rgb(196 66 15 / 0.7);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn--soft {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.btn--soft:hover {
+  background-color: var(--color-primary-soft-hover);
+}
+
+.btn--cart {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-green);
+  background-color: var(--color-green-soft);
+}
+
+.btn--cart:hover {
+  background-color: var(--color-green-soft-hover);
+}
+
+.btn--cart .btn__label {
+  padding-left: var(--space-2);
+  border-left: 1px solid rgb(27 122 61 / 0.25);
+}
+
+.btn--icon {
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: var(--radius-md);
+}
+
+.btn--icon .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration) var(--ease);
+}
+
+.icon-btn:hover {
+  background-color: var(--color-surface);
+}
+
+.icon-btn--filled {
+  background-color: var(--color-surface);
+}
+
+.icon-btn--filled:hover {
+  background-color: var(--color-surface-strong);
+}
+
+/* ---------- Quantity stepper ---------- */
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 var(--space-1);
+  background-color: var(--color-surface-strong);
+  border-radius: var(--radius-md);
+}
+
+.qty__btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.qty__btn:hover {
+  color: var(--color-text);
+  background-color: rgb(255 255 255 / 0.7);
+}
+
+.qty__btn--plus {
+  color: var(--color-green);
+}
+
+.qty__btn--plus:hover {
+  color: var(--color-green);
+}
+
+.qty__value {
+  min-width: 28px;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* ---------- Price ---------- */
+
+.price {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.price strong {
+  font-weight: inherit;
+}
+
+/* ---------- Kcal badge ---------- */
+
+.kcal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  line-height: 1;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+.kcal strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kcal span {
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--color-text-subtle);
+}
+
+/* ---------- Slider dots ---------- */
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dots__dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background-color: #d6d6d6;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--duration) var(--ease), width var(--duration) var(--ease);
+}
+
+.dots__dot:hover {
+  background-color: #b8b8b8;
+}
+
+.dots__dot[aria-current="true"] {
+  background-color: var(--color-accent);
+}
+
+/* ---------- Nutrition tags ---------- */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tag {
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.tag strong {
+  font-weight: 600;
+  color: var(--color-text);
+}

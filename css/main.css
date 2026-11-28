@@ -1,0 +1,10 @@
+@import "config/colors.css";
+@import "config/fonts.css";
+@import "config/common.css";
+
+@import "resets/reset.local.css";
+@import "resets/typography.css";
+
+@import "local/icons.css";
+@import "local/utilities.css";
+@import "local/partials.css";
