@@ -2,7 +2,6 @@
   display: none !important;
 }
 
-/* Wyłączenie animacji dla osób, które mają to ustawione w systemie */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,7 +1,3 @@
-/* basic, small, standalone styles: buttons, quantity, kcal badge, nutrition tags */
-
-/* ---------- Przyciski ---------- */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -75,7 +71,6 @@
   font-size: 1.25rem;
 }
 
-/* Przycisk z samą ikoną (pasek boczny) */
 .icon-btn {
   display: flex;
   align-items: center;
@@ -97,8 +92,6 @@
 .icon-btn--filled:hover {
   background-color: var(--color-surface-strong);
 }
-
-/* ---------- Licznik ilości ---------- */
 
 .qty {
   display: inline-flex;
@@ -139,8 +132,6 @@
   text-align: center;
 }
 
-/* ---------- Cena ---------- */
-
 .price {
   font-size: var(--fs-lg);
   font-weight: 700;
@@ -151,8 +142,6 @@
 .price strong {
   font-weight: inherit;
 }
-
-/* ---------- Kalorie ---------- */
 
 .kcal {
   display: flex;
@@ -179,8 +168,6 @@
   color: var(--color-text-subtle);
 }
 
-/* ---------- Kropki slidera ---------- */
-
 .dots {
   display: flex;
   align-items: center;
@@ -203,8 +190,6 @@
 .dots__dot[aria-current="true"] {
   background-color: var(--color-accent);
 }
-
-/* ---------- Tagi wartości odżywczych ---------- */
 
 .tags {
   display: flex;
