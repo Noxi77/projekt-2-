@@ -1,5 +1,4 @@
 :root {
-
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1.5rem;
@@ -19,6 +18,5 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration: 200ms;
 
-  --sidebar-width: 4.75rem;
-  --content-max: 77.5rem;
+  --sidebar-width: 6rem;
 }

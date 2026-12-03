@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ściąga</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:20px 15px;background:#f6f1e7;font-family:Arial,sans-serif}
+main{max-width:700px;margin:auto}
+h1{font:2rem Pacifico,cursive;margin:0 0 15px}
+details{border-radius:14px;margin-bottom:12px;padding:0 16px}
+summary{cursor:pointer;font-weight:bold;padding:14px 0}
+input,textarea,.usun{width:100%;box-sizing:border-box;padding:10px;border:0;border-radius:10px;background:#fff9;font:15px Arial;margin-bottom:8px}
+textarea{height:180px}
+.usun{cursor:pointer;margin-bottom:14px}
+#dodaj{width:100%;padding:12px;font-size:16px;border:0;border-radius:14px;background:#1b2234;color:white;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Ściąga</h1>
+<div id="lista"></div>
+<button id="dodaj">+ Dodaj temat</button>
+</main>
+<script>
+var dane;
+try { dane = JSON.parse(localStorage.getItem("sciaga")); } catch (e) {}
+if (!dane || !dane.length) dane = [{ t: "Temat 1", x: "" }, { t: "Temat 2", x: "" }];
+
+function zapisz() {
+  try { localStorage.setItem("sciaga", JSON.stringify(dane)); } catch (e) {}
+}
+
+function rysuj(otworz) {
+  lista.innerHTML = "";
+  dane.forEach(function (temat, i) {
+    var d = document.createElement("details");
+    d.open = i === otworz;
+    d.style.background = "linear-gradient(135deg, hsl(" + i * 40 + ",90%,88%), hsl(" + (i * 40 + 30) + ",90%,78%))";
+    d.innerHTML = "<summary></summary><input placeholder='Nazwa tematu'><textarea placeholder='Wpisz notatki…'></textarea><button class='usun'>Usuń temat</button>";
+    var tytul = d.firstChild, nazwa = d.children[1], pole = d.children[2], usun = d.children[3];
+
+    tytul.textContent = nazwa.value = temat.t;
+    pole.value = temat.x;
+
+    nazwa.oninput = function () { tytul.textContent = temat.t = nazwa.value; zapisz(); };
+    pole.oninput = function () { temat.x = pole.value; zapisz(); };
+    usun.onclick = function () {   // 1. klik pyta, 2. klik usuwa
+      if (usun.textContent == "Usuń temat") return usun.textContent = "Na pewno? Kliknij jeszcze raz";
+      dane.splice(i, 1); zapisz(); rysuj();
+    };
+    lista.append(d);
+  });
+}
+
+dodaj.onclick = function () {
+  dane.push({ t: "Nowy temat", x: "" });
+  zapisz(); rysuj(dane.length - 1);
+  lista.lastChild.children[1].select();
+};
+rysuj();
+</script>
+</body>
+</html>
